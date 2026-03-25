@@ -1,0 +1,15 @@
+[Unit]
+Description=7A FastAPI Backend
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/7A
+EnvironmentFile=/home/ubuntu/7A/deploy/oracle/7a.env
+ExecStart=/home/ubuntu/7A/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

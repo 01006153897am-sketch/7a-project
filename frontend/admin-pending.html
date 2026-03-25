@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الطلاب الجدد</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Supervisor Panel</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="admin-dashboard.html">لوحة المشرف</a>
+        <a href="admin-pending.html" class="active">الطلاب الجدد</a>
+        <a href="admin-attendance.html">الحضور والـ QR</a>
+        <a href="admin-stages.html">المراحل</a>
+        <a href="admin-grades.html">الدرجات</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>الطلاب الجدد</h2>
+          <p>اعتماد الطلاب الذين سجلوا بأرقامهم، أو إضافة طلاب جدد يدويًا من هنا.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid">
+        <div class="card">
+          <h3>إضافة طالب جديد</h3>
+          <form id="createStudentForm" class="form-grid form-grid-2">
+            <input class="input" type="text" name="full_name" placeholder="اسم الطالب" required />
+            <input class="input" type="text" name="phone" placeholder="رقم الهاتف" required />
+            <select class="input select" name="stage_key" id="createStageSelect" required></select>
+            <input class="input" type="text" name="group_name" placeholder="المجموعة" value="A" />
+            <input class="input" type="number" name="monthly_grade" placeholder="درجة الشهر" min="0" max="100" value="0" />
+            <input class="input" type="number" name="exam_grade" placeholder="درجة الاختبارات" min="0" max="100" value="0" />
+            <label class="checkbox-card">
+              <input type="checkbox" name="subscription_active" />
+              <span>تفعيل الاشتراك مباشرة</span>
+            </label>
+            <button class="btn btn-primary" type="submit">إضافة الطالب</button>
+          </form>
+          <div id="pendingMessage" class="message"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>طلبات اعتماد الطلاب</h3>
+            <span class="caption" id="pendingCountLabel">0 طلب</span>
+          </div>
+          <div id="pendingStudentsList" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-pending.js"></script>
+</body>
+</html>

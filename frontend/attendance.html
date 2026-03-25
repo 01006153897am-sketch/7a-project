@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الحضور</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Education Center</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="dashboard.html">الرئيسية</a>
+        <a href="grades.html">الدرجات</a>
+        <a href="attendance.html" class="active">الحضور</a>
+        <a href="subscription.html">الاشتراك و QR</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>الحضور والمحاضرات</h2>
+          <p>متابعة عدد مرات الحضور والغياب ونسبة الالتزام الحالية.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>إجمالي المحاضرات</h3>
+          <div class="metric" id="totalLectures">0</div>
+          <div class="caption">إجمالي السجلات الموجودة لهذا الحساب</div>
+        </div>
+
+        <div class="card">
+          <h3>الحضور</h3>
+          <div class="metric" id="attendedLectures">0</div>
+          <div class="caption">تشمل الحضور الكامل والتأخير</div>
+        </div>
+
+        <div class="card">
+          <h3>الغياب</h3>
+          <div class="metric" id="absentLectures">0</div>
+          <div class="caption">عدد مرات الغياب المسجلة</div>
+        </div>
+
+        <div class="card">
+          <h3>نسبة الالتزام</h3>
+          <div class="metric" id="attendanceRate">0%</div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-value" id="attendanceProgress" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card wide">
+          <h3>معلومات إضافية</h3>
+          <div class="data-list">
+            <div class="data-row">
+              <span class="data-key">الاسم</span>
+              <span class="data-value" id="attendanceName">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">المرحلة</span>
+              <span class="data-value" id="attendanceStage">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">السنة</span>
+              <span class="data-value" id="attendanceYear">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">الشارة</span>
+              <span class="data-value" id="attendanceBadge">-</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

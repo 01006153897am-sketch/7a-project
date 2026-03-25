@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - OTP Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1 class="auth-logo">7A</h1>
+      <p class="auth-subtitle">Education Center</p>
+
+      <div id="step1" class="auth-group">
+        <input class="input" type="text" id="phone" placeholder="رقم الهاتف" />
+        <button class="btn btn-primary" onclick="sendOTP()">إرسال الكود</button>
+      </div>
+
+      <div id="step2" class="auth-group" style="display:none;">
+        <input class="input" type="text" id="otp" placeholder="ادخل كود OTP" />
+        <button class="btn btn-primary" onclick="verifyOTP()">تأكيد الكود</button>
+      </div>
+
+      <div id="msg" class="message"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

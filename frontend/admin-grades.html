@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الدرجات</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Supervisor Panel</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="admin-dashboard.html">لوحة المشرف</a>
+        <a href="admin-pending.html">الطلاب الجدد</a>
+        <a href="admin-attendance.html">الحضور والـ QR</a>
+        <a href="admin-stages.html">المراحل</a>
+        <a href="admin-grades.html" class="active">الدرجات</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>إدارة الدرجات</h2>
+          <p>تحديث درجة الشهر ودرجة الاختبارات لكل طالب معتمد داخل النظام.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid">
+        <div class="card">
+          <div class="section-head">
+            <h3>كل الطلاب المعتمدين</h3>
+            <span class="caption" id="gradesCountLabel">0 طالب</span>
+          </div>
+          <div id="gradesStudentsList" class="stack-list"></div>
+          <div id="gradesMessage" class="message"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-grades.js"></script>
+</body>
+</html>

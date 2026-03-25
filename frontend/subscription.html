@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الاشتراك و QR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Education Center</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="dashboard.html">الرئيسية</a>
+        <a href="grades.html">الدرجات</a>
+        <a href="attendance.html">الحضور</a>
+        <a href="subscription.html" class="active">الاشتراك و QR</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>الاشتراك و QR</h2>
+          <p>عرض حالة الاشتراك الحالية وكود الحضور المرتبط بالطالب.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>حالة الاشتراك</h3>
+          <div id="subscriptionStatusWrap">
+            <span id="subscriptionStatus" class="status inactive">-</span>
+          </div>
+          <div class="caption" style="margin-top: 14px;">يعرض دورة الشهر الحالي بشكل تلقائي إلى حين إضافة نظام اشتراكات كامل.</div>
+        </div>
+
+        <div class="card">
+          <h3>تفاصيل الاشتراك</h3>
+          <div class="data-list">
+            <div class="data-row">
+              <span class="data-key">بداية الاشتراك</span>
+              <span class="data-value" id="subscriptionStart">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">نهاية الاشتراك</span>
+              <span class="data-value" id="subscriptionEnd">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">الأيام المتبقية</span>
+              <span class="data-value" id="subscriptionDaysLeft">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card wide qr-panel">
+          <h3>QR Code</h3>
+          <img id="studentQrImage" class="qr-image" src="" alt="QR Code" />
+          <div class="qr-code" id="studentQrCode">-</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/subscription.js"></script>
+</body>
+</html>

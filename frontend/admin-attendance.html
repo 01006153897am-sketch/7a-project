@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الحضور والـ QR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Supervisor Panel</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="admin-dashboard.html">لوحة المشرف</a>
+        <a href="admin-pending.html">الطلاب الجدد</a>
+        <a href="admin-attendance.html" class="active">الحضور والـ QR</a>
+        <a href="admin-stages.html">المراحل</a>
+        <a href="admin-grades.html">الدرجات</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>الحضور والـ QR</h2>
+          <p>امسح كود الطالب بالكاميرا أو أدخله يدويًا لتسجيل الحضور اليومي.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>الكاميرا</h3>
+          <video id="scannerVideo" class="scanner-video" playsinline muted></video>
+          <div class="action-row">
+            <button class="btn btn-primary" id="startScanBtn" type="button">تشغيل الكاميرا</button>
+            <button class="btn" id="stopScanBtn" type="button">إيقاف الكاميرا</button>
+          </div>
+          <div class="caption" id="cameraSupportText">إذا لم تعمل الكاميرا يمكنك استخدام الإدخال اليدوي أسفلها.</div>
+        </div>
+
+        <div class="card">
+          <h3>تسجيل يدوي / حالة الحضور</h3>
+          <form id="scanForm" class="form-grid">
+            <input class="input" type="text" name="qr_code" placeholder="الصق أو امسح كود QR هنا" required />
+            <select class="input select" name="status">
+              <option value="present">حاضر</option>
+              <option value="late">متأخر</option>
+              <option value="absent">غائب</option>
+            </select>
+            <button class="btn btn-primary" type="submit">تسجيل الحضور</button>
+          </form>
+          <div id="scanMessage" class="message"></div>
+          <div id="lastScanResult" class="result-card"></div>
+        </div>
+
+        <div class="card wide">
+          <div class="section-head">
+            <h3>حضور اليوم</h3>
+            <span class="caption" id="todayAttendanceLabel">0 عملية</span>
+          </div>
+          <div id="todayAttendanceList" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-attendance.js"></script>
+</body>
+</html>

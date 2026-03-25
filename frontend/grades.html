@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7A - الدرجات</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>7A</h1>
+        <p>Education Center</p>
+      </div>
+
+      <div class="user-box">
+        <h3 id="sidebarName">-</h3>
+        <p id="sidebarRole">-</p>
+      </div>
+
+      <nav class="nav">
+        <a href="dashboard.html">الرئيسية</a>
+        <a href="grades.html" class="active">الدرجات</a>
+        <a href="attendance.html">الحضور</a>
+        <a href="subscription.html">الاشتراك و QR</a>
+        <button onclick="logout()">تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>الدرجات والنتائج</h2>
+          <p>ملخص سريع مبني على بيانات الطالب الحالية ونسبة الالتزام المسجلة.</p>
+        </div>
+        <div class="role-badge" id="roleChip">-</div>
+      </div>
+
+      <section class="grid grid-3">
+        <div class="card">
+          <h3>درجة الشهر</h3>
+          <div class="metric" id="monthlyGrade">-</div>
+          <div class="caption">تقدير تقريبي مبني على النقاط الحالية</div>
+        </div>
+
+        <div class="card">
+          <h3>درجة الاختبارات</h3>
+          <div class="metric" id="examGrade">-</div>
+          <div class="caption">تقدير تقريبي مبني على نسبة الالتزام</div>
+        </div>
+
+        <div class="card">
+          <h3>المتوسط العام</h3>
+          <div class="metric" id="finalGrade">-</div>
+          <div class="caption">متوسط تقريبي حتى يتوفر نظام درجات مستقل</div>
+        </div>
+
+        <div class="card wide">
+          <h3>التفاصيل الأكاديمية</h3>
+          <div class="data-list">
+            <div class="data-row">
+              <span class="data-key">اسم الطالب</span>
+              <span class="data-value" id="gradesName">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">المرحلة</span>
+              <span class="data-value" id="gradesStage">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">السنة</span>
+              <span class="data-value" id="gradesYear">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">المجموعة</span>
+              <span class="data-value" id="gradesGroup">-</span>
+            </div>
+            <div class="data-row">
+              <span class="data-key">الشارة الحالية</span>
+              <span class="data-value" id="gradesBadge">-</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/grades.js"></script>
+</body>
+</html>
